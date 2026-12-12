@@ -305,3 +305,60 @@ footer {
     color: var(--metin);
     transform: translateY(-4px);
 }
+
+
+/* Cartes des annonces */
+#ilanlar .kart {
+  list-style: none;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(20, 40, 80, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#ilanlar .kart:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(20, 40, 80, 0.09);
+}
+
+/* Titre de l'annonce */
+#ilanlar .kart h3 {
+  margin: 0 0 12px;
+  color: var(--ana);
+  font-size: 1.2rem;
+}
+
+/* Informations */
+#ilanlar .kart p {
+  margin: 9px 0;
+  color: #526075;
+  line-height: 1.6;
+}
+
+/* Bouton favoris */
+#ilanlar .kart .basvur {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--ana);
+  border-radius: 7px;
+  background: var(--ana);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#ilanlar .kart .basvur:hover {
+  background: transparent;
+  color: var(--ana);
+}
+
+/* Compteur des favoris */
+#liste-sayisi {
+  margin-left: 10px;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
