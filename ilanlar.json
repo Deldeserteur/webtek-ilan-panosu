@@ -78,5 +78,26 @@
     "sehir": "Bursa",
     "sonBasvuru": "2027-01-25",
     "aciklama": "Kampüs ağının izlenmesi, cihaz envanteri ve kullanıcı desteği."
+  },
+  {
+      "id": 9,
+      "pozisyon": "Python Geliştirici Stajyeri",
+      "firma": "Anka Yazılım",
+      "alan": "arka-uc",
+      "tur": "staj",
+      "sehir": "Sakarya",
+      "sonBasvuru": "2027-02-20",
+      "aciklama": "Python ve REST API kullanarak backend uygulamalarının geliştirilmesine destek olacak stajyer."
+  },
+  {
+      "id": 10,
+      "pozisyon": "Veri Analisti",
+      "firma": "Mavi Veri Teknolojileri",
+      "alan": "veri",
+      "tur": "is",
+      "sehir": "İstanbul",
+      "sonBasvuru": "2027-03-01",
+      "aciklama": "Veri analizi, SQL sorguları ve raporlama süreçlerinde görev alacak uzman."
   }
+
 ]
