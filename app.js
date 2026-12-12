@@ -5,6 +5,11 @@ const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", si
 
 let ilanlar = [];
 
+// Başvurulacak ilanların ID listesini LocalStorage'dan al.
+let basvuracaklarim = JSON.parse(
+  localStorage.getItem("basvuracaklarim") || "[]"
+);
+
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
@@ -30,8 +35,15 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
-  return li;
+  const buton = document.createElement("button");
+  buton.className = "basvur";
+  buton.dataset.id = ilan.id;
+
+  buton.textContent = basvuracaklarim.includes(ilan.id)
+    ? "Listemden çıkar"
+    : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, buton);  return li;
 }
 
 // Verilen listeyi #ilanlar içine çizer ve durumu günceller.
@@ -62,6 +74,21 @@ function filtrele() {
   ciz(filtrelenmisIlanlar);
 }
 
+// Başvurulacak ilan sayısını günceller.
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent =
+    `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
+// Listeyi LocalStorage'a kaydeder.
+function listeyiKaydet() {
+  localStorage.setItem(
+    "basvuracaklarim",
+    JSON.stringify(basvuracaklarim)
+  );
+
+  sayaciGuncelle();
+}
 
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
@@ -80,6 +107,26 @@ async function baslat() {
   }
 }
 
+$("#ilanlar").addEventListener("click", function(event) {
+  const buton = event.target.closest(".basvur");
+
+  if (!buton) return;
+
+  const ilanId = Number(buton.dataset.id);
+
+  if (basvuracaklarim.includes(ilanId)) {
+    basvuracaklarim = basvuracaklarim.filter(
+      id => id !== ilanId
+    );
+  } else {
+    basvuracaklarim.push(ilanId);
+  }
+
+  listeyiKaydet();
+  filtrele();
+});
+
+sayaciGuncelle();
 baslat();
 $("#alan").addEventListener("change", filtrele);
 $("#arama").addEventListener("input", filtrele);
