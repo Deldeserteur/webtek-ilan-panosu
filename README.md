@@ -3,7 +3,7 @@
 ## Bilgilerim
 - **Ad Soyad:** Damien Asselem Adjalte
 - **Canlı Site:** https://deldeserteur.github.io/webtek-ilan-panosu/
-- **GitHub Deposu:** (https://github.com/Deldeserteur/webtek-ilan-panosu)
+- **GitHub Deposu:** https://github.com/Deldeserteur/webtek-ilan-panosu
 
 ## Proje Hakkında
 Bu proje, öğrencilerin staj ve iş ilanlarını görüntüleyebileceği, alanlarına göre filtreleyebileceği ve ilgilendikleri ilanları kaydedebileceği statik bir web uygulamasıdır.
